@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Ohm's Law Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0baf83;
+            text-align: center;
+            padding: 100px;
+        }
+
+        .container {
+            background: rgb(50, 94, 204);
+            width: 550px;
+            margin: auto;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        input {
+            width: 80%;
+            padding: 8px;
+            margin: 8px 0;
+            border: 1px solid gray;
+            border-radius: 5px;
+        }
+
+        button {
+            background: rgb(188, 29, 130);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: darkblue;
+        }
+
+        #output {
+            margin-top: 20px;
+            text-align: left;
+            font-size: 18px;
+            color: rgb(11, 239, 125);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Ohm's Law Calculator</h2>
+
+        <input type="number" id="r1" placeholder="Enter R1"><br>
+        <input type="number" id="r2" placeholder="Enter R2"><br>
+        <input type="number" id="r3" placeholder="Enter R3"><br>
+        <input type="number" id="voltage" placeholder="Enter Voltage"><br>
+
+        <button onclick="calculateCurrent()">Calculate Current</button>
+
+        <div id="output"></div>
+    </div>
+
+    <script>
+        function calculateCurrent() {
+            let R1 = parseFloat(document.getElementById("r1").value);
+            let R2 = parseFloat(document.getElementById("r2").value);
+            let R3 = parseFloat(document.getElementById("r3").value);
+            let V = parseFloat(document.getElementById("voltage").value);
+
+            let R_total = R1 + R2 + R3;
+            let I = V / R_total;
+
+            document.getElementById("output").innerHTML =
+                "Step 1: Total Resistance = " + R_total + " Ohms <br>" +
+                "Step 2: Applying Ohm's Law I = V/R <br>" +
+                "Step 3: Current = " + I.toFixed(2) + " Amperes";
+        }
+    </script>
+
+</body>
+</html>
